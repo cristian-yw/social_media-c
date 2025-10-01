@@ -1,0 +1,365 @@
+{
+	"info": {
+		"_postman_id": "2630cacf-704f-4751-a068-22f8f1f7f44c",
+		"name": "Social_Media",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13739087"
+	},
+	"item": [
+		{
+			"name": "http://localhost:8080/auth/register",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ1c2VyMUBtYWlsLmNvbSIsImlzcyI6InByb3NwZXJhIiwiZXhwIjoxNzU5MDQzODQ0fQ.hEhDWpEBphjiQ5tqoY-jelMY6lbXqE6JkiYv4hU-qZ4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"tes@example.com\",\r\n  \"password\": \"123456\",\r\n  \"name\": \"Cegans\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/auth/login",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"tests@example.com\",\r\n  \"password\": \"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/post",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImE1ZGNjNWRhLWNlOGMtNDc4Ni05N2ZkLTUxNWIzMDAwYTc4MSIsImVtYWlsIjoidGVzQGV4YW1wbGUuY29tIiwiaXNzIjoiY3l3IiwiZXhwIjoxNzU5MzA3MTg4LCJpYXQiOjE3NTkzMDM1ODh9.G1_NH3cpf8TPdnYQIIr_qjpJgaE7S_6ZsX0U0h7BbtA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "content",
+							"value": "Hello",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/C:/Users/handi/Music/aFRDH3P7TX61FVGpaLhKr6QiOC1.webp"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/post",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/follow/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjMWYwZjk5LTA1MTUtNDJiMi1iYTc0LWM5NWVjNmI5ZTRhYiIsImVtYWlsIjoidGVzdHNAZXhhbXBsZS5jb20iLCJpc3MiOiJjeXciLCJleHAiOjE3NTkzMDY1MDAsImlhdCI6MTc1OTMwMjkwMH0.AWO_XmsP32oNnKfWi0rSSp9uQB43oj4S3R4IuB6ljp0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"following_id\": \"a5dcc5da-ce8c-4786-97fd-515b3000a781\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/follow/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"follow",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/follow/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjMWYwZjk5LTA1MTUtNDJiMi1iYTc0LWM5NWVjNmI5ZTRhYiIsImVtYWlsIjoidGVzdHNAZXhhbXBsZS5jb20iLCJpc3MiOiJjeXciLCJleHAiOjE3NTkzMDU1OTksImlhdCI6MTc1OTMwMTk5OX0.R2lc3GIc3VTmLC3FbHAZp1GaLNiPJ0OSkZpPGIVoAHU",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"following_id\": \"a5dcc5da-ce8c-4786-97fd-515b3000a781\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/follow/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"follow",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/post/feed",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjMWYwZjk5LTA1MTUtNDJiMi1iYTc0LWM5NWVjNmI5ZTRhYiIsImVtYWlsIjoidGVzdHNAZXhhbXBsZS5jb20iLCJpc3MiOiJjeXciLCJleHAiOjE3NTkzMDc1NTMsImlhdCI6MTc1OTMwMzk1M30.L9lFolfoWnNmuILJc1mGuM3p7nN5NLrn1J2m90spCv4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/post/feed",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						"feed"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/post/:id/like",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjMWYwZjk5LTA1MTUtNDJiMi1iYTc0LWM5NWVjNmI5ZTRhYiIsImVtYWlsIjoidGVzdHNAZXhhbXBsZS5jb20iLCJpc3MiOiJjeXciLCJleHAiOjE3NTkzMTEzMTYsImlhdCI6MTc1OTMwNzcxNn0.NWURUGwU6Arc5z5K8kEKUqIO-LSCpEBaruOuJjaOg9s",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/post/:id/like",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						":id",
+						"like"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "9fe6070d-ec0b-4f65-b40b-0082b00d80f2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/post/:id/like",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjMWYwZjk5LTA1MTUtNDJiMi1iYTc0LWM5NWVjNmI5ZTRhYiIsImVtYWlsIjoidGVzdHNAZXhhbXBsZS5jb20iLCJpc3MiOiJjeXciLCJleHAiOjE3NTkzMTEzMTYsImlhdCI6MTc1OTMwNzcxNn0.NWURUGwU6Arc5z5K8kEKUqIO-LSCpEBaruOuJjaOg9s",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/post/:id/like",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						":id",
+						"like"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "9fe6070d-ec0b-4f65-b40b-0082b00d80f2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/post/:id/comment",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjMWYwZjk5LTA1MTUtNDJiMi1iYTc0LWM5NWVjNmI5ZTRhYiIsImVtYWlsIjoidGVzdHNAZXhhbXBsZS5jb20iLCJpc3MiOiJjeXciLCJleHAiOjE3NTkzMTEzMTYsImlhdCI6MTc1OTMwNzcxNn0.NWURUGwU6Arc5z5K8kEKUqIO-LSCpEBaruOuJjaOg9s",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"comment\": \"ppppsapdeerfa\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/post/:id/comment",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						":id",
+						"comment"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "9fe6070d-ec0b-4f65-b40b-0082b00d80f2"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
