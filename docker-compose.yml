@@ -1,0 +1,43 @@
+services:
+  # PostgreSQL
+  pg-db:
+    image: postgres:15
+    container_name: social_pg
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5422:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Redis 
+  rdb:
+    image: redis:7
+    container_name: social_redis
+    restart: always
+    ports:
+      - "6382:6379"
+    volumes:
+      - redisdata:/data
+
+  # Backend (Go)
+  backend:
+    build: .
+    container_name: social_backend
+    restart: always
+    depends_on:
+      - pg-db
+      - rdb
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+
+volumes:
+  pgdata:
+  redisdata:
